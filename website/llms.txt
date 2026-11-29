@@ -2,6 +2,9 @@
 
 > kaf-mirror is Kafka backup you can watch, audit and trust. It is one server binary with a dashboard. It makes exact copies, in partition order, with idempotent writes, and resumes from the last committed offset after a restart. It has RBAC, an audit trail, compliance reports, and Replication halt (tech preview). Apache Kafka, Confluent, Redpanda and Azure Event Hubs can be the source or the target, and KafScale is a supported target for a backup on S3. It is open source under the Apache License 2.0 and written in Go.
 
+Markdown copies of the site pages: [index.md]({{SITE}}index.md), [start.md]({{SITE}}start.md), [docs.md]({{SITE}}docs.md), [compare.md]({{SITE}}compare.md) and [cli-commands.md]({{SITE}}cli-commands.md). Or request the HTML URL with Accept: text/markdown once the Cloudflare Worker route is attached.
+Full text for LLMs: [llms-full.txt]({{SITE}}llms-full.txt).
+
 The latest release is [v2.0.0](https://github.com/scalytics/kaf-mirror/releases/tag/v2.0.0), published 27 November 2026. Read the [upgrade notes](https://github.com/scalytics/kaf-mirror/blob/main/RELEASE_v2.0.0.md) and the Breaking section of the [changelog](https://github.com/scalytics/kaf-mirror/blob/main/CHANGELOG.md) before you upgrade. The image `ghcr.io/scalytics/kaf-mirror:v2.0.0` is published for linux/amd64 and linux/arm64. The server and `admin-cli` binaries are Linux amd64 only. `mirror-cli` is also available for Linux arm64, macOS (Intel and Apple Silicon) and Windows amd64.
 
 What it does:
