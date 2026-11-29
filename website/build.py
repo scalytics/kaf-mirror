@@ -79,7 +79,7 @@ def render(text: str, site: str) -> str:
     return text.replace("{{SITE}}", site)
 
 
-OG_IMAGE_PATH = "media/og-card.png"
+OG_IMAGE_PATH = "media/og-card-v2.png"
 OG_IMAGE_TYPE = "image/png"
 OG_IMAGE_WIDTH = "1200"
 OG_IMAGE_HEIGHT = "630"
@@ -157,7 +157,7 @@ def sitemap(meta: dict, site: str) -> str:
         INCLUDES / "footer.html",
         WEBSITE / "build.py",
         WEBSITE / "styles.css",
-        WEBSITE / "media" / "og-card.png",
+        WEBSITE / "media" / "og-card-v2.png",
     ]
     rows = []
     for name, info in meta.items():
@@ -339,7 +339,7 @@ def main() -> int:
         shutil.copytree(fonts_src, out / "fonts", dirs_exist_ok=True)
     media_src = WEBSITE / "media"
     if media_src.is_dir():
-        shutil.copytree(media_src, out / "media")
+        shutil.copytree(media_src, out / "media", ignore=shutil.ignore_patterns("*.html"))
     for name in ("llms.txt", "llms-full.txt"):
         src = WEBSITE / name
         if src.is_file():

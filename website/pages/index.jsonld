@@ -53,7 +53,7 @@
         "@type": "CreativeWork",
         "url": "{{SITE}}docs.html"
       },
-      "image": "{{SITE}}media/og-card.png",
+      "image": "{{SITE}}media/og-card-v2.png",
       "screenshot": "{{SITE}}media/demo-poster.jpg",
       "sameAs": "https://github.com/scalytics/kaf-mirror",
       "publisher": {

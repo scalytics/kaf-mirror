@@ -21,7 +21,10 @@ the `canonical` value of `index.html` in `pages/pages.json`, so a domain
 change means editing that file and the per-page canonicals next to it. Page
 JSON-LD lives next to the page as `pages/<name>.jsonld` and `llms.txt` is a
 template that uses `{{SITE}}` for the address. The social card is
-`media/og-card.png` (1200 by 630). The shared head tags, including
+`media/og-card-v2.png` (1200 by 630), rendered from
+`media/og-card-v2.html` with headless Chromium at a 1200 by 630 viewport.
+Bump the file name when the card changes so LinkedIn and X fetch it again.
+The HTML source is not copied to the site. The shared head tags, including
 `og:image` and `twitter:card`, are added by `build.py` to every page and
 to the generated CLI reference.
 
