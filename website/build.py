@@ -177,6 +177,70 @@ def sitemap(meta: dict, site: str) -> str:
     )
 
 
+
+def robots_txt(site: str) -> str:
+    return (
+        "# kaf-mirror (https://kafmirror.scalytics.io) is Apache 2.0. "
+        "Search and AI use is welcome.\n"
+        "# Agent map: " + site + "llms.txt\n"
+        "# Full text: " + site + "llms-full.txt\n"
+        "#\n"
+        "# Content-Signal is set to search=yes, ai-input=yes, ai-train=yes so "
+        "assistants\n"
+        "# can cite the docs and so models may train on this Apache 2.0 project. "
+        "Flip\n"
+        "# ai-train to no in this file if that should change.\n"
+        "\n"
+        "User-agent: *\n"
+        "Content-Signal: search=yes, ai-input=yes, ai-train=yes\n"
+        "Allow: /\n"
+        "\n"
+        "User-agent: GPTBot\n"
+        "Allow: /\n"
+        "\n"
+        "User-agent: OAI-SearchBot\n"
+        "Allow: /\n"
+        "\n"
+        "User-agent: ChatGPT-User\n"
+        "Allow: /\n"
+        "\n"
+        "User-agent: ClaudeBot\n"
+        "Allow: /\n"
+        "\n"
+        "User-agent: Claude-User\n"
+        "Allow: /\n"
+        "\n"
+        "User-agent: PerplexityBot\n"
+        "Allow: /\n"
+        "\n"
+        "User-agent: Google-Extended\n"
+        "Allow: /\n"
+        "\n"
+        "User-agent: Applebot-Extended\n"
+        "Allow: /\n"
+        "\n"
+        "User-agent: CCBot\n"
+        "Allow: /\n"
+        "\n"
+        f"Sitemap: {site}sitemap.xml\n"
+    )
+
+
+def md_name(page: str) -> str:
+    if page == "index.html":
+        return "index.md"
+    if page.endswith(".html"):
+        return page[:-5] + ".md"
+    return page
+
+
+def markdown_links(canonical: str, page: str, site: str) -> str:
+    md = site + md_name(page)
+    return (
+        f'  <link rel="alternate" type="text/markdown" href="{attr(md)}">\n'
+        f'  <link rel="alternate" type="text/plain" title="LLM content index" href="{attr(site + "llms.txt")}">\n'
+    )
+
 def shell(title: str, description: str, canonical: str, current: str, body: str, site: str, main_tag: bool = True, head_extra: str = "") -> str:
     nav = mark_current((INCLUDES / "nav.html").read_text(encoding="utf-8").rstrip(), current)
     footer = (INCLUDES / "footer.html").read_text(encoding="utf-8").rstrip()
@@ -192,6 +256,7 @@ def shell(title: str, description: str, canonical: str, current: str, body: str,
         f"  <meta name=\"description\" content=\"{attr(description)}\">\n"
         "  <meta name=\"color-scheme\" content=\"light dark\">\n"
         f"  <link rel=\"canonical\" href=\"{canonical}\">\n"
+        f"{markdown_links(canonical, current, site)}"
         "  <link rel=\"icon\" href=\"favicon.svg\" type=\"image/svg+xml\">\n"
         f"{social_meta(title, description, canonical, site)}"
         "  <link rel=\"stylesheet\" href=\"styles.css\">\n"
@@ -236,6 +301,7 @@ def wrap_cli(src: Path, site: str) -> str:
         "    <link rel=\"icon\" href=\"favicon.svg\" type=\"image/svg+xml\">\n"
         + social +
         "    <link rel=\"canonical\" href=\"" + attr(canonical) + "\">\n"
+        "    " + markdown_links(canonical, "cli-commands.html", site).strip() + "\n"
         + jsonld_block("cli-commands.html", site) +
         f"    <style>{CLI_EXTRA_CSS}</style>\n"
         "</head>",
@@ -274,9 +340,14 @@ def main() -> int:
     media_src = WEBSITE / "media"
     if media_src.is_dir():
         shutil.copytree(media_src, out / "media")
-    llms = WEBSITE / "llms.txt"
-    if llms.is_file():
-        (out / "llms.txt").write_text(render(llms.read_text(encoding="utf-8"), site), encoding="utf-8")
+    for name in ("llms.txt", "llms-full.txt"):
+        src = WEBSITE / name
+        if src.is_file():
+            (out / name).write_text(render(src.read_text(encoding="utf-8"), site), encoding="utf-8")
+    md_src = WEBSITE / "markdown"
+    if md_src.is_dir():
+        for src in sorted(md_src.glob("*.md")):
+            (out / src.name).write_text(render(src.read_text(encoding="utf-8"), site), encoding="utf-8")
     for name, info in meta.items():
         body = (PAGES / name).read_text(encoding="utf-8")
         html = shell(
@@ -291,7 +362,7 @@ def main() -> int:
         (out / name).write_text(html, encoding="utf-8")
     (out / "cli-commands.html").write_text(wrap_cli(CLI_SRC, site), encoding="utf-8")
     (out / "sitemap.xml").write_text(sitemap(meta, site), encoding="utf-8")
-    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {site}sitemap.xml\n", encoding="utf-8")
+    (out / "robots.txt").write_text(robots_txt(site), encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     print(f"Wrote site to {out}")
     return 0
