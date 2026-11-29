@@ -114,7 +114,7 @@ On kind or k3s with the default `local-path` storage, which does not honor `fsGr
 ```
 cat > volume-permissions-values.yaml <<'VALUES'
 volumePermissions:
-enabled: true
+  enabled: true
 VALUES
 helm upgrade --install km deploy/helm/kaf-mirror -f volume-permissions-values.yaml --wait
 ```
@@ -127,9 +127,9 @@ To run the current `main` branch instead, build the image from this repository, 
 docker build -t kaf-mirror:local .
 cat > km-values.yaml <<'VALUES'
 image:
-repository: kaf-mirror
-tag: local
-pullPolicy: IfNotPresent
+  repository: kaf-mirror
+  tag: local
+  pullPolicy: IfNotPresent
 VALUES
 helm upgrade --install km deploy/helm/kaf-mirror -f km-values.yaml --wait
 kubectl port-forward svc/km-kaf-mirror 8088:8088
