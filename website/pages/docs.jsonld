@@ -14,7 +14,7 @@
       "about": {
         "@id": "{{SITE}}#software"
       },
-      "image": "{{SITE}}media/og-card.png",
+      "image": "{{SITE}}media/og-card-v2.png",
       "publisher": {
         "@id": "{{SITE}}#publisher"
       }

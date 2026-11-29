@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>kaf-mirror social card</title>
+<style>
+@font-face{font-family:"Space Grotesk";font-weight:600;src:url("../fonts/space-grotesk-latin-600.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;src:url("../fonts/ibm-plex-sans-latin-400.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;src:url("../fonts/ibm-plex-sans-latin-500.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;src:url("../fonts/ibm-plex-sans-latin-600.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;src:url("../fonts/ibm-plex-mono-latin-400.woff2") format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{font-family:"IBM Plex Sans",sans-serif;color:#f8fafc;background:#06233a;position:relative}
+.bg{position:absolute;inset:0;background:
+ radial-gradient(circle at 8% 12%,rgba(24,198,172,.28),transparent 42%),
+ radial-gradient(circle at 96% 96%,rgba(244,162,97,.22),transparent 40%),
+ linear-gradient(135deg,#0c4a6e 0%,#082f49 48%,#05192a 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.wrap{position:absolute;inset:64px 72px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:16px}
+.brand svg{width:56px;height:56px}
+.name{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:38px;letter-spacing:-.5px}
+.kicker{margin-top:44px;font-family:"IBM Plex Mono",monospace;font-size:24px;color:#5eead4;letter-spacing:.2px}
+h1{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:62px;line-height:1.06;letter-spacing:-1.6px;margin-top:14px;max-width:600px}
+h1 span{color:#fdba74}
+.sub{font-size:25px;line-height:1.35;color:#cbd5e1;margin-top:20px;max-width:580px}
+.foot{margin-top:auto;display:flex;align-items:center;gap:14px}
+.pill{font-family:"IBM Plex Mono",monospace;font-size:20px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#e2e8f0}
+.pill.v{border-color:rgba(24,198,172,.6);color:#5eead4}
+.domain{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:24px;color:#fdba74}
+.diag{position:absolute;right:72px;top:112px;width:350px;display:flex;flex-direction:column;align-items:center}
+.box{width:100%;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:rgba(4,20,34,.78);padding:16px 20px;font-size:22px;font-weight:500;color:#f1f5f9;display:flex;align-items:center;justify-content:space-between}
+.box small{font-family:"IBM Plex Mono",monospace;font-size:16px;color:#94a3b8}
+.km{flex-direction:column;align-items:stretch;gap:10px;border-color:rgba(24,198,172,.65);box-shadow:0 0 44px rgba(24,198,172,.22)}
+.km .t{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:24px}
+.km .t svg{width:28px;height:28px}
+.row{display:flex;align-items:center;gap:10px;font-size:18px;color:#cbd5e1;font-weight:400}
+.row i{width:18px;height:18px;border-radius:50%;background:#18c6ac;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;color:#05192a;font-weight:600}
+.arrow{width:2px;height:28px;background:linear-gradient(#18c6ac,rgba(24,198,172,.25))}
+.bk{border-color:rgba(253,186,116,.6);box-shadow:0 0 40px rgba(244,162,97,.16)}
+.bk b{color:#fdba74;font-weight:500}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grid"></div>
+<div class="diag" aria-hidden="true">
+  <div class="box">Source Kafka <small>production</small></div>
+  <div class="arrow"></div>
+  <div class="box km">
+    <div class="t">kaf-mirror</div>
+    <div class="row"><i>&#10003;</i>Exact copies, in partition order</div>
+    <div class="row"><i>&#10003;</i>Idempotent writes</div>
+    <div class="row"><i>&#10003;</i>Resume from last offset</div>
+    <div class="row"><i>&#10003;</i>RBAC and audit trail</div>
+  </div>
+  <div class="arrow"></div>
+  <div class="box bk"><b>Backup Kafka</b> <small>target cluster</small></div>
+</div>
+<div class="wrap">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0c4a6e" stroke="rgba(255,255,255,.25)" stroke-width=".6"/><rect x="6.5" y="7.5" width="13" height="13" rx="2.2" fill="none" stroke="#18c6ac" stroke-width="2"/><rect x="12.5" y="11.5" width="13" height="13" rx="2.2" fill="#0c4a6e" stroke="#f7f6f2" stroke-width="2"/></svg><div class="name">kaf-mirror</div></div>
+  <p class="kicker">A replica is not a backup.</p>
+  <h1>Kafka backup you can watch, audit and <span>trust.</span></h1>
+  <p class="sub">One server binary with a dashboard.</p>
+  <div class="foot">
+    <span class="pill v">v2.0.0</span>
+    <span class="pill">Apache 2.0</span>
+    <span class="domain">kafmirror.scalytics.io</span>
+  </div>
+</div>
+</body>
+</html>
